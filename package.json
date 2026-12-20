@@ -1,0 +1,19 @@
+{
+  "name": "jd-teacher-finder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "江都实验初中初二语文/数学/英语教师查询网站（Cloudflare Workers + D1）",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply jd-teacher-finder-db --local",
+    "db:remote": "wrangler d1 migrations apply jd-teacher-finder-db --remote",
+    "db:backup": "wrangler d1 export jd-teacher-finder-db --remote --output=backup.sql",
+    "test:api": "node scripts/smoke-test.mjs",
+    "check": "wrangler deploy --dry-run --outdir=.wrangler/dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

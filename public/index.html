@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="江都实验初中初二年级语文、数学、英语教师查询名录，覆盖 1–24 班，由同学们共同维护。">
+  <meta name="theme-color" content="#0d2436">
+  <title>江都实验初中 · 初二教师名录</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- ============ SVG 图标库 ============ -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M12 6.5C10.3 5.1 7.9 4.5 4.5 4.5v13c3.4 0 5.8.6 7.5 2 1.7-1.4 4.1-2 7.5-2v-13c-3.4 0-5.8.6-7.5 2Zm0 0v13"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/>
+      <path d="m16 16 4.5 4.5"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M4 20h4L18.6 9.4a2.1 2.1 0 0 0-3-3L5 17v3Z"/>
+      <path d="m13.5 6.5 3 3"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
+      <circle cx="12" cy="10" r="2.6"/>
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24">
+      <path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/>
+      <path d="M8 9h8M8 13h8M8 17h5"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.6 4.5L19 7"/>
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/>
+      <path d="M12 9.5v4.5M12 17.2v.2"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5.5M12 7.5v.2"/>
+    </symbol>
+  </svg>
+
+  <!-- ============ 顶部 Hero ============ -->
+  <header class="hero">
+    <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <nav class="topbar" aria-label="主导航">
+        <a class="brand" href="/" aria-label="江都实验初中初二教师名录 首页">
+          <span class="brand__mark" aria-hidden="true">
+            <svg class="icon"><use href="#icon-book"></use></svg>
+          </span>
+          <span class="brand__text">
+            <strong>初二教师名录</strong>
+            <small>江都实验初中</small>
+          </span>
+        </a>
+        <div class="topbar__actions">
+          <button class="btn btn--glass btn--icon" id="refresh-btn" type="button" title="刷新名录" aria-label="刷新名录">
+            <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          </button>
+          <button class="btn btn--accent" id="add-btn-top" type="button" data-action="add">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            添加老师
+          </button>
+        </div>
+      </nav>
+
+      <div class="hero__content">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span aria-hidden="true"></span>初二年级 · 1–24 班</p>
+          <h1>找老师，<br><em>更快一步。</em></h1>
+          <p class="hero__lead">语文、数学、英语老师都在这里。全班同学一起维护的教师信息册，按科目、按班级，一查就知道。</p>
+
+          <dl class="hero-stats" aria-label="名录统计">
+            <div class="hero-stat">
+              <dt>收录老师</dt>
+              <dd><strong id="stat-total">0</strong><span>位</span></dd>
+            </div>
+            <div class="hero-stat">
+              <dt>覆盖班级</dt>
+              <dd><strong id="stat-classes">0</strong><span>/ 24 班</span></dd>
+            </div>
+            <div class="hero-stat">
+              <dt>覆盖科目</dt>
+              <dd><strong id="stat-subjects">0</strong><span>/ 3 科</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-board" aria-hidden="true">
+          <span class="hero-board__tape"></span>
+          <p class="hero-board__kicker">TEACHER DIRECTORY</p>
+          <p class="hero-board__title">初二 · 教师名录</p>
+          <ul class="hero-board__list">
+            <li>
+              <span class="board-dot board-dot--chinese">语</span>
+              <span class="board-subject">语文老师</span>
+              <span class="board-leader"></span>
+              <span class="board-range">1–24 班</span>
+            </li>
+            <li>
+              <span class="board-dot board-dot--math">数</span>
+              <span class="board-subject">数学老师</span>
+              <span class="board-leader"></span>
+              <span class="board-range">1–24 班</span>
+            </li>
+            <li>
+              <span class="board-dot board-dot--english">英</span>
+              <span class="board-subject">英语老师</span>
+              <span class="board-leader"></span>
+              <span class="board-range">1–24 班</span>
+            </li>
+          </ul>
+          <div class="hero-board__foot">
+            <span class="stamp">同学共建</span>
+            <span>查 · 添 · 改 · 删</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 主体 ============ -->
+  <main id="main" class="page container">
+    <!-- 搜索与筛选 -->
+    <section class="panel filters" aria-label="搜索与筛选">
+      <div class="filters__row">
+        <div class="search" role="search">
+          <label class="visually-hidden" for="search-input">搜索老师</label>
+          <span class="search__icon" aria-hidden="true">
+            <svg class="icon"><use href="#icon-search"></use></svg>
+          </span>
+          <input
+            id="search-input"
+            class="search__input"
+            type="search"
+            placeholder="搜索老师姓名、班级、办公室或备注…"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            maxlength="50"
+          >
+          <button class="search__clear" id="search-clear" type="button" aria-label="清空搜索" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+
+        <div class="subject-tabs" id="subject-tabs" role="group" aria-label="按科目筛选">
+          <button class="subject-tab is-active" type="button" data-subject="全部" aria-pressed="true">
+            全部<span class="subject-tab__count" data-count="全部">0</span>
+          </button>
+          <button class="subject-tab" type="button" data-subject="语文" aria-pressed="false">
+            语文<span class="subject-tab__count" data-count="语文">0</span>
+          </button>
+          <button class="subject-tab" type="button" data-subject="数学" aria-pressed="false">
+            数学<span class="subject-tab__count" data-count="数学">0</span>
+          </button>
+          <button class="subject-tab" type="button" data-subject="英语" aria-pressed="false">
+            英语<span class="subject-tab__count" data-count="英语">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filters__classes">
+        <div class="filters__label">
+          <div class="filters__label-left">
+            <span class="filters__label-title">任教班级</span>
+            <button class="class-all is-active" id="class-all" type="button" aria-pressed="true">
+              全部班级<span class="class-all__count" id="class-all-count">0</span>
+            </button>
+          </div>
+          <button class="link-btn" id="reset-filters" type="button" hidden>清除全部筛选</button>
+        </div>
+        <div class="class-grid" id="class-grid" role="group" aria-label="按班级筛选"></div>
+      </div>
+    </section>
+
+    <!-- 结果区 -->
+    <section class="results" aria-labelledby="results-title">
+      <div class="results__bar">
+        <div class="results__heading">
+          <h2 id="results-title">老师名录</h2>
+          <p class="results__summary" id="results-summary" aria-live="polite">正在加载老师名录…</p>
+        </div>
+        <div class="results__tools">
+          <span class="updated-at" id="updated-at" hidden></span>
+          <button class="btn btn--primary" id="add-btn" type="button" data-action="add">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            添加老师
+          </button>
+        </div>
+      </div>
+
+      <!-- 首次加载失败 -->
+      <div class="load-error" id="load-error" role="alert" hidden>
+        <span class="load-error__icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-alert"></use></svg>
+        </span>
+        <div class="load-error__body">
+          <h3>名录加载失败</h3>
+          <p id="load-error-text">网络似乎开了个小差，请稍后重试。</p>
+        </div>
+        <button class="btn btn--primary" id="retry-btn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg>
+          重新加载
+        </button>
+      </div>
+
+      <!-- 老师卡片 -->
+      <div class="teacher-grid" id="teacher-grid" aria-busy="true"></div>
+
+      <!-- 空状态 -->
+      <div class="empty" id="empty-state" hidden>
+        <div class="empty__art" aria-hidden="true">
+          <svg viewBox="0 0 240 160" role="presentation">
+            <circle cx="120" cy="82" r="66" fill="#f3ead8"/>
+            <circle cx="38" cy="42" r="6" fill="#f0b23e"/>
+            <circle cx="204" cy="112" r="5" fill="#2f8f7a"/>
+            <path d="M120 50c-12-9-29-11-49-8v74c20-3 37-1 49 8 12-9 29-11 49-8V42c-20-3-37-1-49 8Z" fill="#fffdf8" stroke="#102a43" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M120 50v74" stroke="#102a43" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 66c8 0 15 1 21 3M84 80c8 0 15 1 21 3M84 94c8 0 15 1 21 3M156 66c-8 0-15 1-21 3M156 80c-8 0-15 1-21 3" fill="none" stroke="#c9bfae" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="168" cy="100" r="21" fill="#fffdf8" stroke="#e0a526" stroke-width="5"/>
+            <path d="m183 115 14 14" stroke="#e0a526" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="empty__title" id="empty-title">名录还是空的</h3>
+        <p class="empty__text" id="empty-text">添加第一位老师，让同学们都能快速找到他（她）。</p>
+        <div class="empty__actions">
+          <button class="btn btn--primary" id="empty-primary" type="button">添加老师</button>
+          <button class="btn btn--ghost" id="empty-secondary" type="button" hidden>清除筛选</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="load-error" role="alert">
+        <div class="load-error__body">
+          <h3>需要启用 JavaScript</h3>
+          <p>本页面需要启用 JavaScript 才能查询和维护老师信息。</p>
+        </div>
+      </div>
+    </noscript>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__mark" aria-hidden="true">
+          <svg class="icon"><use href="#icon-book"></use></svg>
+        </span>
+        <div>
+          <strong>江都实验初中 · 初二教师名录</strong>
+          <p>由同学们共同维护的语文、数学、英语教师信息册。</p>
+        </div>
+      </div>
+      <p class="footer__notice">
+        <svg class="icon" aria-hidden="true"><use href="#icon-info"></use></svg>
+        <span>请如实填写老师信息，尊重老师隐私，<strong>不要填写手机号、家庭住址等敏感个人信息</strong>。名录对所有访问者开放编辑与删除，请勿恶意修改。</span>
+      </p>
+      <p class="footer__meta">© <span id="footer-year">2026</span> 初二教师名录 · 1–24 班</p>
+    </div>
+  </footer>
+
+  <!-- ============ 添加 / 编辑弹窗 ============ -->
+  <dialog class="modal" id="teacher-dialog" aria-labelledby="dialog-title">
+    <form class="modal__form" id="teacher-form" novalidate>
+      <header class="modal__header">
+        <div>
+          <h2 id="dialog-title">添加老师</h2>
+          <p class="modal__subtitle" id="dialog-subtitle">把你知道的老师信息分享给同学们</p>
+        </div>
+        <button class="icon-btn" id="dialog-close" type="button" aria-label="关闭弹窗">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <div class="field">
+          <label class="field__label" for="form-name">老师姓名 <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="form-name" name="name" type="text" maxlength="20" placeholder="请输入老师姓名，例如：张明" autocomplete="off" aria-describedby="err-name">
+          <p class="field__error" id="err-name" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="subject-label">任教科目 <span class="req" aria-hidden="true">*</span></span>
+          <div class="subject-picker" id="form-subjects" role="radiogroup" aria-labelledby="subject-label" aria-describedby="err-subject">
+            <label class="subject-option" data-subject="语文">
+              <input type="radio" name="subject" value="语文">
+              <span class="subject-option__face">
+                <span class="subject-option__label">语文</span>
+                <svg class="icon subject-option__check" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+            </label>
+            <label class="subject-option" data-subject="数学">
+              <input type="radio" name="subject" value="数学">
+              <span class="subject-option__face">
+                <span class="subject-option__label">数学</span>
+                <svg class="icon subject-option__check" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+            </label>
+            <label class="subject-option" data-subject="英语">
+              <input type="radio" name="subject" value="英语">
+              <span class="subject-option__face">
+                <span class="subject-option__label">英语</span>
+                <svg class="icon subject-option__check" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </span>
+            </label>
+          </div>
+          <p class="field__error" id="err-subject" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <span class="field__label" id="classes-label">任教班级 <span class="req" aria-hidden="true">*</span></span>
+            <div class="picker-tools">
+              <span class="picker-count" id="class-picked-count">已选 0 个</span>
+              <button class="link-btn" id="pick-all-classes" type="button">全选</button>
+              <button class="link-btn" id="pick-clear-classes" type="button">清空</button>
+            </div>
+          </div>
+          <div class="class-picker" id="form-classes" role="group" aria-labelledby="classes-label" aria-describedby="err-classes"></div>
+          <p class="field__error" id="err-classes" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="form-office">办公室 <span class="optional">选填</span></label>
+          <input class="input" id="form-office" name="office" type="text" maxlength="30" placeholder="例如：求实楼 302 办公室" autocomplete="off" aria-describedby="err-office">
+          <p class="field__error" id="err-office" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="form-notes">备注 <span class="optional">选填</span></label>
+            <span class="char-count" id="notes-count">0 / 200</span>
+          </div>
+          <textarea class="textarea" id="form-notes" name="notes" rows="3" maxlength="200" placeholder="例如：讲课很细致、有耐心；或者你想提醒同学们的事情。" aria-describedby="notes-hint err-notes"></textarea>
+          <p class="field__hint" id="notes-hint">请不要填写手机号、家庭住址等隐私信息。</p>
+          <p class="field__error" id="err-notes" role="alert"></p>
+        </div>
+
+        <div class="form-error" id="form-error" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-alert"></use></svg>
+          <span id="form-error-text"></span>
+        </div>
+      </div>
+
+      <footer class="modal__footer">
+        <button class="btn btn--ghost" id="form-cancel" type="button">取消</button>
+        <button class="btn btn--primary" id="form-submit" type="submit">
+          <span id="submit-label">保存老师</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- ============ 删除确认弹窗 ============ -->
+  <dialog class="modal modal--small" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+    <div class="confirm">
+      <span class="confirm__icon" aria-hidden="true">
+        <svg class="icon"><use href="#icon-trash"></use></svg>
+      </span>
+      <h2 id="delete-title">确认删除这位老师？</h2>
+      <p class="confirm__desc" id="delete-desc">删除后无法恢复，其他同学也将看不到这条信息。</p>
+      <p class="confirm__target" id="delete-target"></p>
+      <div class="confirm__actions">
+        <button class="btn btn--ghost" id="delete-cancel" type="button">再想想</button>
+        <button class="btn btn--danger" id="delete-confirm" type="button">
+          <span id="delete-confirm-label">确认删除</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 消息提示 -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
