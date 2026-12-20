@@ -20,7 +20,7 @@
     {
       "binding": "DB",
       "database_name": "jd-teacher-finder-db",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "cc721308-6cd6-45d0-b9f5-874ac0af4b7f",
       "migrations_dir": "migrations"
     }
   ],
